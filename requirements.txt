@@ -1,0 +1,7 @@
+PySide6
+jupyter
+nbclient
+pandas
+sqlalchemy
+psycopg2
+openpyxl

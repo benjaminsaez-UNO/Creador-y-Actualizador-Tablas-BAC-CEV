@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.sql_table_ui.json
+.env
+.venv/
+venv/
+*.sqlite
+*.db
+*.log
+*_ejecutado.ipynb
