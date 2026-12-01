@@ -1,0 +1,120 @@
+HISTÓRICOS VEJEZ E INVALIDEZ
+
+El panel y los dos notebooks usan motor/historicos_beneficios.py.
+La ejecución habitual carga los períodos nuevos y omite los ya existentes.
+Cada archivo se confirma por separado y sólo aparece como cargado después de
+COMMIT confirmado. Una comparación completa con SQL valida cada archivo antes
+del COMMIT. Los logs identifican archivos cargados, omitidos y pendientes.
+
+Desde la actualización del 01-12-2026, cada corrida tiene un nombre único en
+logs/EXCEL/VEJEZ o logs/EXCEL/INVALIDEZ del proyecto compartido. El menú
+Historial de logs abre las ejecuciones previas; los acumulados están en ANTERIORES.
+La guía vigente está en documentacion/MANUAL_OPERADOR.md.
+
+Información conservada
+
+Se leen las columnas con datos de cada hoja, incluidas validaciones,
+observaciones, fechas de nacimiento, afiliación, cumplimiento, ejecutoriado,
+traspasos, perfeccionamiento, clasificación y trabajo pesado.
+Por indicación del 01-12-2026 se excluyen query_id_cliente, query_num_tramite
+e id_persona_repetida_2 en VEJEZ e INVALIDEZ. La id_persona principal permanece.
+La exclusión se aplica también a preparaciones previas antes de insertar en SQL.
+También se retiró el bloque antiguo desde valida_semo hasta
+potencial_historico_cev en VEJEZ, y su bloque equivalente en INVALIDEZ:
+valida_semo, potenciales_salida, info_adicional_bac/cev, seraps_bac/cev,
+columna_sin_encabezado_87, envio, potenciales_12_2025, potenciales_01_2026,
+potencial_periodo, potencial_historico_completo, potencial_historico,
+periodo_potencial_historico y potencial_historico_cev, cuando existían.
+Procedían de los formatos de febrero a abril de 2026. valida_semo comparaba
+fec_documento_fisico con fec_seleccion_modalidad. No eran columnas exigidas
+por el formato nuevo ni utilizadas por las reglas de Cruces revisadas.
+Sus valores anteriores se conservan en los respaldos SQL de la eliminación.
+Los encabezados equivalentes se consolidan en un campo estable. Por ejemplo,
+TAPS PREL BAC 02/2026, TAPS PREL BAC 03/2026 y TAPS PREL BAC se cargan en
+taps_prel_bac. El valor sigue asociado al período de su fila. Se aplica la misma
+regla a CEV, concesiones con sufijo de fecha y los alias explícitos documentados
+en motor/beneficios_esquema.py. Si dos columnas equivalentes contienen valores
+distintos en una misma fila, se detiene la carga en lugar de elegir uno.
+
+Se excluyen las edades con encabezado de fecha o "Edad al [fecha]", salvo
+31-07-2025 y 01-01-2026. Se conserva "Edad a la fecha de pensión".
+Se conservan todas las edades referidas a trabajo pesado, cualquiera sea su corte.
+Las edades de trabajo pesado con corte mensual se guardan en
+edad_al_corte_con_trabajo_pesado_bac y edad_al_corte_con_trabajo_pesado_cev.
+Su fecha original se guarda en fecha_corte_edad_trabajo_pesado_bac/cev.
+Así cada cambio de corte no genera una nueva columna. Las edades de trabajo
+pesado al 31-07-2025, al 01-01-2026 stock y a la pensión flujo mantienen sus
+campos propios. Los bloques antiguos se identifican por los títulos TP_2_BAC
+y TP_2_CEV de las fuentes; sus edades y fechas se consolidan por beneficio.
+Las columnas que contienen una fecha real (por ejemplo fec_nacimiento) permanecen.
+No se calculan edades, validaciones ni fechas nuevas: se carga el resultado
+guardado en Excel, incluso sus errores de fórmula. Se usa data_only=True.
+Si un número original tiene formato de fecha fuera del rango que admite la
+librería, se recupera el número almacenado en el XML del Excel. No se interpreta
+como una fecha distinta ni se cambia por #VALUE!.
+
+Compatibilidad y encabezados
+
+Se mantienen los 16 nombres y tipos TEXT originales, incluido periodo.
+El orden físico de las columnas toma las hojas de agosto de 2026 como base,
+con periodo primero y las novedades de diciembre junto a campos relacionados.
+motor/beneficios_orden_agosto.json contiene el orden de referencia compartido
+por el lector y la normalización de las tablas.
+Tipo Stock/Flujo BAC y CEV mantienen sus nombres SQL tipo_de_stock_flujo_bac
+y tipo_de_stock_flujo_cev. Grupo de personas de invalidez se carga en grupo_bac.
+La carga habitual agrega campos nuevos sin recrear las tablas. La corrección
+excepcional del orden físico reconstruye ambas tablas en una sola transacción,
+mantiene sus permisos y conserva las tablas anteriores como respaldos completos.
+
+Los nombres SQL se escriben sin tildes, con minúsculas y guiones bajos.
+Las dos edades de corte conservadas se llaman edad_al_31_07_2025 y
+edad_al_01_01_2026, aunque el encabezado Excel sea una fecha nativa.
+Si un nombre supera el límite de PostgreSQL, se abrevia y agrega una huella
+estable para evitar que dos nombres distintos queden truncados al mismo nombre.
+
+Los encabezados idénticos repetidos se preservan en columnas terminadas en
+_repetida_2, _repetida_3, etc. La primera id_persona mantiene la clave histórica.
+No se infiere que el segundo TP_2_BAC sea "con límite": estos valores distintos
+quedan separados. Las segundas columnas de nacimiento y afiliación y los títulos
+antiguos/nuevos de COD51, observaciones anteriores y ejecutoriado se homologan
+con alias explícitos. Las referencias Potenciales 12-2025 y Potenciales 01-2026
+coexistían en una misma hoja y no eran duplicados mensuales; posteriormente
+el usuario solicitó retirarlas junto con el bloque auxiliar antiguo.
+Dos encabezados diferentes que intenten ocupar la misma columna se rechazan.
+Una columna con datos sin título se conserva como columna_sin_encabezado_N,
+donde N indica su posición original en Excel. Se omiten las columnas sin título
+que no tienen ningún dato.
+
+Formato desde diciembre de 2026
+
+motor/beneficios_columnas.json contiene las dos listas entregadas por el usuario.
+Las columnas nuevas se crean también al ampliar históricos anteriores; quedan
+nulas si ese Excel todavía no las tenía. Desde el período 202612 se exige el
+formato anunciado (excepto las edades excluidas). Si falta una columna requerida,
+se detiene ese archivo para evitar cargar un formato incompleto silenciosamente.
+Las columnas adicionales futuras también se conservan si sus encabezados no
+son ambiguos. No se inventa información de noviembre o diciembre sin un archivo.
+
+Actualización excepcional de períodos existentes
+
+El argumento --refresh-existing del motor repone sólo períodos con Excel
+disponible, conserva todos los registros y no deduplica. Antes del primer cambio
+crea una copia SQL completa hist_vejez_respaldo_FECHA o
+hist_invalidez_respaldo_FECHA, y comunica su nombre tras el COMMIT.
+No se borran respaldos. Los períodos sin archivo fuente no se modifican.
+Si hay columnas SQL con datos que el archivo no representa, se detiene la
+reposición para no perderlas. Un error revierte el archivo en curso.
+
+La ampliación inicial se prepara con scripts/preparar_ampliacion_beneficios.py
+y se verifica con scripts/verificar_compatibilidad_cruces_beneficios.py.
+scripts/aplicar_ampliacion_beneficios.py --aplicar comprueba huellas de fuentes,
+preparación y SQL, exige compatibilidad revisada para todos los cortes, ejecuta
+la reposición respaldada y vuelve a comparar SQL desde otra conexión tras COMMIT.
+Los resultados de la ampliación inicial se guardan en outputs/ampliacion_beneficios.
+La consolidación y el orden posterior se preparan con
+scripts/inspeccionar_orden_beneficios.py y scripts/planificar_orden_beneficios.py.
+scripts/aplicar_orden_beneficios.py --aplicar conserva las tablas anteriores,
+exige ausencia de conflictos, mantiene filas y contrato de Cruces Automáticos,
+copia permisos y valida el contenido completo desde SQL después del COMMIT.
+Su constancia actual está en outputs/orden_beneficios/RESULTADO.txt; el plan
+detalla para cada campo de destino las columnas originales que se consolidaron.

@@ -1,0 +1,36 @@
+﻿PANEL SQL - WINDOWS 64 BITS
+
+1. Sincroniza la carpeta compartida completa de OneDrive.
+2. Abre únicamente Panel.exe en la raíz de CREACION_TABLAS_SQL.
+   Conserva distribucion\Panel_SQL_Windows con entorno.zip y aplicacion.zip.
+3. Configura tu usuario y clave PostgreSQL y las carpetas de entrada.
+4. Selecciona el proceso, revisa el destino y ejecuta la carga.
+5. Para las fuentes de Cruces, usa Revisar archivos y Actualizar las 11 tablas.
+   SONDA y TAPS usan el mes del proceso; los otros históricos y COD51, el anterior.
+   El mes avanza sólo al completar los 11 procesos. Los faltantes mantienen el mes.
+6. Abre Historial de logs en el menú para consultar ejecuciones anteriores.
+   Cada corrida conserva sus propios archivos; reabre el panel tras actualizarlo.
+
+No necesitas instalar Python, Jupyter, Excel ni pgAdmin por separado.
+Necesitas Windows 10/11 x64 con .NET Framework 4.x, acceso de red y permisos SQL.
+El lanzador no está firmado; la ejecución depende de las políticas de TI/Cortex.
+
+Credenciales, preferencias, seguimiento mensual y resultados generales locales:
+%LOCALAPPDATA%\UnoAFP\PanelSQL
+Los logs por ejecución se conservan en logs del proyecto compartido, separados
+en TXT, EXCEL y EXCEL_Y_TXT, por proceso y fecha. Los históricos PAFE/MODPAFE
+usan outputs/historicos_pafe del proyecto compartido por defecto. Se respetan
+las salidas personalizadas de cada proceso.
+No se incluyen credenciales ni datos históricos personales en el paquete.
+
+Un clon de Git contiene el código y los manuales, no el ejecutable ni los ZIP.
+La operación requiere la distribución completa. Manuales: documentacion/README.md.
+
+Para diagnóstico sin SQL: Panel.exe --diagnostico
+Resultado: %LOCALAPPDATA%\UnoAFP\PanelSQL\diagnostico.json
+
+OneDrive sirve para compartir el paquete. No ejecutes cargas simultáneas usando
+la misma carpeta de trabajo sincronizada. Cada operador usa su configuración local.
+
+Primer inicio: puede tardar varios minutos mientras se prepara el entorno local.
+Las aperturas siguientes reutilizan el entorno local. La ventana de inicio muestra el progreso.

@@ -1,0 +1,11 @@
+PySide6-Essentials
+pandas
+sqlalchemy
+psycopg2-binary
+openpyxl
+xlrd
+python-dotenv
+pyarrow
+nbconvert
+nbclient
+ipykernel

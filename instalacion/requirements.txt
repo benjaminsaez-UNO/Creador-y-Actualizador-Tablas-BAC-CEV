@@ -1,0 +1,12 @@
+PySide6
+jupyter
+nbclient
+nbconvert
+ipykernel
+pandas
+sqlalchemy
+psycopg2-binary
+openpyxl
+xlrd
+python-dotenv
+pyarrow

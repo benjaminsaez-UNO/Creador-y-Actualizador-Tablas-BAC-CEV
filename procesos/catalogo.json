@@ -1,0 +1,19 @@
+{
+  "anualidad_bac_sonda.ipynb": "sonda/anualidad_bac_sonda.ipynb",
+  "calculocev_sonda.ipynb": "sonda/calculo_cev_sonda.ipynb",
+  "potenciales_sonda.ipynb": "sonda/potenciales_sonda.ipynb",
+  "hist_cotizaciones_sonda.ipynb": "sonda/historico_cotizaciones_sonda_txt.ipynb",
+  "cotizaciones.ipynb": "cotizaciones/historico_cotizaciones_informadas_txt.ipynb",
+  "cotizaciones revision.ipynb": "cotizaciones/revision_cotizaciones_pruebas_txt.ipynb",
+  "hist_bac.ipynb": "beneficios/historico_bac_txt.ipynb",
+  "hist_cev.ipynb": "beneficios/historico_cev_txt.ipynb",
+  "hist_penspotben.ipynb": "beneficios/historico_penspotben_txt.ipynb",
+  "hist_taps.ipynb": "beneficios/historico_taps_txt.ipynb",
+  "hist_vejez.ipynb": "beneficios/historico_vejez_excel.ipynb",
+  "hist_invalidez.ipynb": "beneficios/historico_invalidez_excel.ipynb",
+  "no_concesiones.ipynb": "beneficios/historico_no_concesiones_txt.ipynb",
+  "reportcod51.ipynb": "cod51/cod51_respuestas_txt.ipynb",
+  "historico_cod51.ipynb": "cod51/cod51_revision_observaciones_excel.ipynb",
+  "historico_pafe.ipynb": "pafe/historico_pafe_excel_txt.ipynb",
+  "historico_modpafe.ipynb": "pafe/historico_modpafe_excel_txt.ipynb"
+}
